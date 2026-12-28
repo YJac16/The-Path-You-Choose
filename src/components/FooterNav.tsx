@@ -13,7 +13,7 @@ export function FooterNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="safe-bottom fixed bottom-0 inset-x-0 z-40 border-t border-ds-line bg-ds-bg/95 backdrop-blur-md">
+    <nav className="safe-bottom fixed bottom-0 inset-x-0 z-40 border-t border-ds-line bg-ds-bg/95 backdrop-blur-md lg:hidden">
       <ul className="mx-auto flex max-w-md">
         {items.map(({ href, label }) => {
           const active =
