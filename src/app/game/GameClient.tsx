@@ -15,6 +15,7 @@ import { ReflectionCard } from "@/components/ReflectionCard";
 import { ScenarioCard } from "@/components/ScenarioCard";
 import { useAudio } from "@/context/AudioContext";
 import { useGame } from "@/context/GameContext";
+import { withBasePath } from "@/lib/basePath";
 import type { GamePhase } from "@/types/game";
 
 function stepForPhase(phase: GamePhase): "Scenario" | "Outcome" | "Learn" {
@@ -42,7 +43,7 @@ export function GameClient() {
     }
     if (!audioOn || adhanPlayedRef.current) return;
     adhanPlayedRef.current = true;
-    const a = new Audio("/audio/adhan.mp3");
+    const a = new Audio(withBasePath("/audio/adhan.mp3"));
     a.volume = 0.42;
     void a.play().catch(() => {});
   }, [cid, phase, audioOn]);
